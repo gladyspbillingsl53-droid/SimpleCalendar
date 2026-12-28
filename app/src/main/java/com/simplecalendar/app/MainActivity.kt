@@ -213,14 +213,14 @@ private fun CalendarScreen(
             Spacer(Modifier.height(6.dp))
             if (weekMode) {
                 Row(Modifier.fillMaxWidth()) {
-                    weekDates.forEach { date -> DateCell(date, date == selected, date == today, events.any { it.date == date.toString() }, lunarLabel(date)) { selected = date; month = YearMonth.from(date) } }
+                    weekDates.forEach { date -> DateCell(date, date == selected, date == today, events.any { it.date == date.toString() }, lunarLabel(date), Modifier.weight(1f)) { selected = date; month = YearMonth.from(date) } }
                 }
             } else {
                 LazyVerticalGrid(columns = GridCells.Fixed(7), modifier = Modifier.fillMaxWidth().height(250.dp), userScrollEnabled = false) {
                     gridItems((0 until 42).map { i -> i - offset + 1 }) { day ->
                         if (day !in 1..month.lengthOfMonth()) Box(Modifier.height(40.dp)) else {
                             val date = month.atDay(day)
-                            DateCell(date, date == selected, date == today, events.any { it.date == date.toString() }, lunarLabel(date)) { selected = date }
+                            DateCell(date, date == selected, date == today, events.any { it.date == date.toString() }, lunarLabel(date), Modifier.fillMaxWidth()) { selected = date }
                         }
                     }
                 }
