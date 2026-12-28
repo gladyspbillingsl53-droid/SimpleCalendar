@@ -257,8 +257,8 @@ private fun CalendarScreen(
 }
 
 @Composable
-private fun DateCell(date: LocalDate, selected: Boolean, today: Boolean, hasEvents: Boolean, lunar: String, onClick: () -> Unit) {
-    Column(Modifier.weight(1f).padding(1.dp).height(52.dp).clip(RoundedCornerShape(10.dp)).background(if (selected) MaterialTheme.colorScheme.primary else Color.Transparent).clickable(onClick = onClick), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+private fun DateCell(date: LocalDate, selected: Boolean, today: Boolean, hasEvents: Boolean, lunar: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
+    Column(modifier.padding(1.dp).height(52.dp).clip(RoundedCornerShape(10.dp)).background(if (selected) MaterialTheme.colorScheme.primary else Color.Transparent).clickable(onClick = onClick), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
         Text(date.dayOfMonth.toString(), fontWeight = if (today || selected) FontWeight.Bold else FontWeight.Normal, color = if (selected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface)
         Text(lunar.takeLast(2), style = MaterialTheme.typography.labelSmall, color = if (selected) MaterialTheme.colorScheme.onPrimary.copy(alpha = .8f) else MaterialTheme.colorScheme.onSurfaceVariant)
         if (hasEvents) Box(Modifier.size(4.dp).clip(CircleShape).background(if (selected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.primary))
