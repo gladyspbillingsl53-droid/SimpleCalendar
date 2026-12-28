@@ -30,6 +30,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.time.LocalDate
 import java.time.YearMonth
+import java.time.temporal.ChronoUnit
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
@@ -117,6 +118,12 @@ private fun CalendarScreen(
         if (day in 1..daysInMonth) day else null
     }
     val today = LocalDate.now()
+    val daysFromToday = ChronoUnit.DAYS.between(today, selectedDate)
+    val countdownText = when {
+        daysFromToday == 0L -> "就是今天"
+        daysFromToday > 0L -> "距离还有 ${daysFromToday} 天"
+        else -> "已过去 ${-daysFromToday} 天"
+    }
 
     Scaffold(
         topBar = {
@@ -224,6 +231,12 @@ private fun CalendarScreen(
                 Text("${dayEvents.size} 项", style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
+            Text(
+                countdownText,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.primary,
+                fontWeight = FontWeight.SemiBold
+            )
             Spacer(Modifier.height(8.dp))
             if (dayEvents.isEmpty()) {
                 Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
