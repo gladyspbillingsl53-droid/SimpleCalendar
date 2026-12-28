@@ -16,7 +16,7 @@ class CalendarWidgetProvider : AppWidgetProvider() {
         val raw = prefs.getString("events", "[]") ?: "[]"
         val events = runCatching {
             val a = JSONArray(raw)
-            (0 until a.length()).map { i -> a.getJSONObject(i).optString("date") to a.getJSONObject(i).optString("title") }
+            (0 until a.length()).map { i -> val o = a.getJSONObject(i); CalendarEvent(o.optLong("id"), o.optString("date"), o.optString("title"), o.optString("time"), o.optString("note"), o.optInt("reminder")) }
         }.getOrDefault(emptyList())
         ids.forEach { update(context, manager, it, events) }
     }
